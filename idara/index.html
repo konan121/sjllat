@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>منصة سجلات المدرسة</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login">
+  <img class="scene" src="assets/hero.webp" alt="">
+  <form class="pin" id="pinForm" autocomplete="off">
+    <img class="seal" src="assets/logo.webp" alt="شعار المدرسة">
+    <h1 id="lgTitle">منصة سجلات المدرسة</h1>
+    <p id="lgSchool"></p>
+    <div class="boxes" id="boxes"></div>
+    <button class="go" type="submit" id="goBtn">دخول</button>
+    <div class="msg" id="lgMsg" role="status" aria-live="polite"></div>
+    <div class="lock">🔒 للقراءة فقط · يُقفل الدخول بعد 5 محاولات خاطئة</div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header><div class="wrap">
+    <div class="brand"><i><img src="assets/logo.webp" alt=""></i><span id="hdTitle">منصة سجلات المدرسة</span></div>
+    <div class="hdr-r">
+      <span class="ro">عرض فقط · لا يمكن تعديل الدرجات</span>
+      <div class="seg" id="semSeg" role="group" aria-label="الفصل الدراسي">
+        <button type="button" data-sem="1">الفصل الأول</button><button type="button" data-sem="2">الفصل الثاني</button>
+      </div>
+      <button class="ib" id="refresh" type="button" title="تحديث البيانات">تحديث</button>
+      <button class="ib" id="theme" type="button">الوضع الليلي</button>
+      <button class="ib" id="out" type="button">خروج</button>
+    </div>
+  </div></header>
+
+  <main class="wrap" id="home">
+    <div class="top">
+      <div><h1 id="hello"></h1><p id="stamp"></p></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <section>
+      <div class="sh"><h2>السجلات حسب المادة</h2><span>نسبة إدخال الدرجات ومتوسط الصفوف · اضغط البطاقة للتفاصيل</span></div>
+      <div class="subs" id="subs"></div>
+    </section>
+
+    <section class="two">
+      <div class="panel">
+        <div class="sh"><h2>خريطة الأداء</h2><span>متوسط كل صف في كل مادة (من 100)</span></div>
+        <div class="scroll"><table id="heat" class="heat"></table></div>
+        <div class="legend">أقل من 50 <i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><i style="background:var(--h5)"></i> 90 فأعلى · <span class="sw"></span> لم تُدخل بعد</div>
+      </div>
+      <div class="panel">
+        <div class="sh"><h2>التنبيهات</h2><span id="alCount"></span></div>
+        <ul class="alerts" id="alerts"></ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><h2>التنزيلات</h2>
+        <div class="bulk"><button type="button" data-dl="stats">الإحصاءات العامة</button><button type="button" data-dl="allgrades">كل الدرجات</button></div>
+      </div>
+      <div class="files" id="files"></div>
+    </section>
+  </main>
+
+  <main class="wrap" id="detail" hidden></main>
+  <footer id="foot"></footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>
